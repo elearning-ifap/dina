@@ -105,7 +105,7 @@ window.DINA_PILOTAGE = {
     { code: "POS", titre: "Positionnement", sousTitre: "Une semaine de travail",
       etats: ["sans_objet", "sans_objet", "valide", "a_valider", "sans_objet", "livre", "en_cours"],
       actions: [
-        { titre: "Relire le storyboard v0.9 intégré (ses textes, trois choix par situation, S11 corrigé) et préciser la note de S03", qui: "mnb", lie: "Restitution du positionnement, visuelle et imprimable" },
+        { titre: "Valider la fiche du positionnement : accueil, bilan en deux écrans, situations S03 et S11", qui: "mnb", doc: "https://elearning-ifap.github.io/dina/pilotage/validation/DINA_POS_fiche_validation_v0.1.pdf", docTexte: "Ouvrir la fiche (PDF, 2 pages)", lie: "Restitution du positionnement, visuelle et imprimable" },
         { titre: "Faire valider par un expert la réponse adaptée de S11 (qui peut attester le service fait ; délégation)", qui: "marc", lie: "Restitution du positionnement, visuelle et imprimable" },
                 { titre: "Intégrer le positionnement et sa restitution dans LIANE", qui: "marc", lie: "Intégration du positionnement et de sa restitution" },
         { titre: "Mettre à jour dans LIANE le texte de transition du positionnement (D166) et la page « Avant de commencer »", qui: "marc", lie: "Intégration du positionnement et de sa restitution" },
@@ -115,7 +115,7 @@ window.DINA_PILOTAGE = {
     { code: "PRO", titre: "Prologue", sousTitre: "Bienvenue à l'ÉLAN",
       etats: ["sans_objet", "sans_objet", "valide", "a_valider", "livre", "livre", "en_cours"],
       actions: [
-        { titre: "Relire le storyboard « Prologue en pages v0.3 » (ses textes intégrés ; carte « Gagnez des badges » selon D169)", qui: "mnb", lie: "PRO" },
+        { titre: "Valider la fiche du prologue : textes, carte « Gagnez des badges »", qui: "mnb", doc: "https://elearning-ifap.github.io/dina/pilotage/validation/DINA_PRO_fiche_validation_v0.1.pdf", docTexte: "Ouvrir la fiche (PDF, 2 pages)", lie: "PRO" },
         { titre: "Produire le paquet SCORM et l'intégrer dans LIANE", qui: "marc", lie: "Paquets SCORM : prologue, 5 modules, bilan" }
       ],
       note: "21-11 : prologue en pages v0.3 : la carte « Gagnez des badges » énonce la règle de D169 (badge du parcours : cinq modules et bilan réussis). 20-11 : relecture de Marie-Noëlle Blanck intégrée (D167) : storyboard « Prologue en pages v0.2 » et données du prototype reconstruites (prologue-pages.js), publiées le 20-11. Ses textes pour les quatre pages et la fin ; « Une vingtaine d'agents » ; dossier d'accueil à la place du hall (PRO-3) ; ajouts décidés avec elle : acteurs du service public ou non, « un repère utile après chaque situation », on continue le parcours dans tous les cas, nouvelle carte « Gagnez des badges » (badge du parcours DINA à valider). Storyboard v0.6 le 14-11 : la carte « Le vendredi, un bilan » annonce la règle de D150 : six situations nouvelles, un badge avec 5 bonnes réponses sur 6, la non-réussite ne bloque pas, reprise libre. v0.5 le 11-11 : la carte « Le vendredi, un bilan » annonce « des situations nouvelles, que vous n'avez pas encore vues » (D145). Avant (v0.4, 10-11) : Noa est à l'ÉLAN depuis quelques semaines (D130), plus de premier jour ni de badge provisoire ; étape « Arrivée » renommée « Début » ; collègues de toutes catégories annoncés ; un carnet par module. Seul composant à présenter l'ÉLAN, l'équipe et la règle du jeu (D142). 16-11 : le prologue passe en pages qui défilent (D128) et remplace la version en écrans dans l'accueil ; storyboard « Prologue en pages v0.1 », mêmes textes que la v0.6 ; trois pages (Noa à l'ÉLAN, l'équipe, comment vous allez apprendre) puis l'écran de fin, avec barre d'étapes.", lien: "../prologue-pages.html" },
@@ -124,6 +124,7 @@ window.DINA_PILOTAGE = {
       actions: [
         { titre: "Terminer et vérifier le corpus ; lever les points juridiques", qui: "marc", lie: "Points juridiques à faire valider avant le pilote (M1, M2)" },
         { titre: "Faire valider le corpus par les experts spécialisés", qui: "mnb", lie: ["Validation juridique de l'épisode « Qui fait quoi au pays ? »", "Validation experte du contenu juridique : experts en vacation et budget propre à DINA"] },
+        { titre: "Valider la fiche du module 1 : défi, grille des documents, repères, fiches, bilan", qui: "mnb", doc: "https://elearning-ifap.github.io/dina/pilotage/validation/DINA_M1_fiche_validation_v0.1.pdf", docTexte: "Ouvrir la fiche (PDF, 2 pages)", lie: "M1" },
         { titre: "Valider la grille des documents administratifs, les cinq demandes du défi et les repères historiques", qui: "mnb", doc: "https://docs.google.com/document/d/16g6h5X6RQW3NwDdbgyoq8GJf8RFGNaW-F5XOENtZ-cE/edit", lie: "M1" },
         { titre: "Vérifier la pertinence des infographies du module 1", qui: "marc", lie: "Infographies du module 1" },
         { titre: "Valider les fiches outils du module (refaites, dans le carnet)", qui: "mnb", doc: "https://elearning-ifap.github.io/dina/m1-pages.html", docTexte: "Ouvrir le module (bouton Carnet)", lie: "Fiches outils du module 1" },
@@ -138,7 +139,7 @@ window.DINA_PILOTAGE = {
       actions: [
         { titre: "Terminer et vérifier le corpus ; faire valider les contenus statutaires, l'exécution des instructions et le télétravail", qui: "marc", lie: "Points juridiques à faire valider avant le pilote (M1, M2)" },
         { titre: "Faire valider le corpus par les experts spécialisés", qui: "mnb", lie: "Validation experte du contenu juridique : experts en vacation et budget propre à DINA" },
-        { titre: "Relire le storyboard v0.9 (apport du défi déplacé, nouvelles situations, évaluation à trois choix, voies de recrutement ; le document partagé est encore en v0.5, à remplacer par la v0.9)", qui: "mnb", doc: "https://docs.google.com/document/d/1kiXFIDAR96ZaZp1Nv6eiG-1936kHaBFKAUWe14u_qy4/edit", lie: "M2" },
+        { titre: "Valider la fiche du module 2 : situations, personnage de Sione, niveau de langage", qui: "mnb", doc: "https://elearning-ifap.github.io/dina/pilotage/validation/DINA_M2_fiche_validation_v0.1.pdf", docTexte: "Ouvrir la fiche (PDF, 2 pages)", lie: "M2" },
         { titre: "Rédiger la fiche de connaissances « Mon statut, en repères »", qui: "marc", lie: "Fiches de connaissances" },
         { titre: "Faire relire par les experts les fiches PDF du module (FA-M2-01 à 03, FO-M2-E1 à E3 et S)", qui: "mnb", lie: "Fiches de connaissances" },
         { titre: "Alléger le module à 60 min (allègement F10) puis produire le paquet SCORM et l'intégrer dans LIANE", qui: "marc", lie: "Paquets SCORM : prologue, 5 modules, bilan" }
@@ -149,6 +150,7 @@ window.DINA_PILOTAGE = {
       actions: [
         { titre: "Compléter et vérifier le corpus (note « Corpus à fournir — M3, M4, M5 »)", qui: "marc", lie: "M3" },
         { titre: "Faire valider le corpus par les experts spécialisés", qui: "mnb", lie: "Validation experte du contenu juridique : experts en vacation et budget propre à DINA" },
+        { titre: "Valider la fiche du module 3 : situations, convention, défi de la réunion", qui: "mnb", doc: "https://elearning-ifap.github.io/dina/pilotage/validation/DINA_M3_fiche_validation_v0.1.pdf", docTexte: "Ouvrir la fiche (PDF, 2 pages)", lie: "M3" },
         { titre: "Relire le scénario v0.2 (1 h 15, Cédric dans l'épisode 2) et le storyboard en pages v0.3 dans le prototype", qui: "marc", lie: "M3" },
         { titre: "Intégrer la phase « lancement » du projet Passerelles et le vocabulaire projet au scénario (D148)", qui: "marc", lie: ["M3", "Fil rouge : le dossier Passerelles"] },
         { titre: "Faire relire par les experts la fiche d'apport « Contribuer à un projet » (FA-M3-01)", qui: "mnb", lie: "Fiche de connaissances « Contribuer à un projet »" },
@@ -161,6 +163,7 @@ window.DINA_PILOTAGE = {
       actions: [
         { titre: "Compléter et vérifier le corpus (note « Corpus à fournir — M3, M4, M5 »)", qui: "marc", lie: "M4" },
         { titre: "Faire valider le corpus par les experts spécialisés", qui: "mnb", lie: "Validation experte du contenu juridique : experts en vacation et budget propre à DINA" },
+        { titre: "Valider la fiche du module 4 : circuit fictif, caviardage, noms, durée de 1 h 45", qui: "mnb", doc: "https://elearning-ifap.github.io/dina/pilotage/validation/DINA_M4_fiche_validation_v0.1.pdf", docTexte: "Ouvrir la fiche (PDF, 2 pages)", lie: "M4" },
         { titre: "Relire le storyboard « M4 en pages v0.4 » (module complet ; nouvelle situation du document à caviarder dans l'épisode 2)", qui: "marc", lie: "M4" },
         { titre: "Faire relire par les experts les fiches PDF du module (FA-M4-01 à 03, FO-M4-E1 à E4 dont E3B)", qui: "mnb", lie: "Fiches outils des modules 2 à 5" },
         { titre: "Produire le paquet SCORM et l'intégrer dans LIANE", qui: "marc", lie: "Paquets SCORM : prologue, 5 modules, bilan" }
@@ -171,6 +174,7 @@ window.DINA_PILOTAGE = {
       actions: [
         { titre: "Compléter et vérifier le corpus (note « Corpus à fournir — M3, M4, M5 »)", qui: "marc", lie: "M5" },
         { titre: "Faire valider le corpus par les experts spécialisés", qui: "mnb", lie: "Validation experte du contenu juridique : experts en vacation et budget propre à DINA" },
+        { titre: "Valider la fiche du module 5 : défi « Une note plus positive », lien d'intérêt, réserve", qui: "mnb", doc: "https://elearning-ifap.github.io/dina/pilotage/validation/DINA_M5_fiche_validation_v0.1.pdf", docTexte: "Ouvrir la fiche (PDF, 2 pages)", lie: "M5" },
         { titre: "Relire le storyboard M5 en pages v0.3", qui: "marc", lie: "M5" },
         { titre: "Faire relire par les experts les fiches PDF du module (FA-M5-01 et 02, FO-M5-E1 à E3)", qui: "mnb", lie: "Fiches outils des modules 2 à 5" },
         { titre: "Produire le paquet SCORM et l'intégrer dans LIANE", qui: "marc", lie: "Paquets SCORM : prologue, 5 modules, bilan" }
@@ -183,6 +187,7 @@ window.DINA_PILOTAGE = {
         { titre: "Régler dans Moodle le badge « Parcours DINA accompli » : critères M1 à M5 et bilan « Réussi », note minimale du bilan à 80 (D169)", qui: "marc", lie: "BIL" },
         { titre: "Produire l'illustration ILL-B1 (prompt prêt : « Prompts — illustration du bilan de parcours v0.1 ») et le PDF de la fiche « Mon plan de progrès »", qui: "marc", lie: "BIL" },
         { titre: "Faire valider le corpus par les experts spécialisés", qui: "mnb", lie: "Validation experte du contenu juridique : experts en vacation et budget propre à DINA" },
+        { titre: "Valider la fiche du bilan : badge du parcours, récit, situations, plan de progrès", qui: "mnb", doc: "https://elearning-ifap.github.io/dina/pilotage/validation/DINA_BIL_fiche_validation_v0.1.pdf", docTexte: "Ouvrir la fiche (PDF, 2 pages)", lie: "BIL" },
         { titre: "Produire le paquet SCORM et l'intégrer dans LIANE", qui: "marc", lie: "Paquets SCORM : prologue, 5 modules, bilan" }
       ],
       note: "21-11 : première version écrite (storyboard « Bilan de parcours en pages v0.2 », avec le badge du parcours décidé en D169 : cinq modules et bilan réussis, bilan à 80 %, soit 5 sur 6), page « bilan-pages » construite et rejouée : 4 contrôles sur 4 sans écart (sauvegarde 541 / 4 096). Environ 20 minutes : « Trois mois plus tard » (retour d'expérience de Noa à Ariane, fin de M5), « Prendre du recul » (trois gestes, réponse libre), évaluation de C21 (trois repères, six situations par série, deux séries, 5 sur 6 avec un repère au moins), « Mon plan de progrès » (fiche outil). Aucune règle juridique : pas de validation experte propre à C21. Le SCORM ne lit pas les scores des modules : pas de tableau de résultats. À valider : le fil, les repères, les situations.", lien: "../bilan-pages.html" }
