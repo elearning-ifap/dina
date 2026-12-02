@@ -38,6 +38,43 @@ window.DINA_PILOTAGE = {
     productionParGroupe: { parcours: 5.96, cadrage: 2.31, ressources: 1.15, plateforme: 0.38, suivi: 0, communication: 1.14, administratif: 0, moteur: 1, divers: 0.38 }
   },
 
+  /* Risques et points de blocage, pour la direction (vue Direction). type : "blocage" (une décision ou une action attendue freine déjà
+     quelque chose) ou "risque" (ce qui pourrait mal tourner). niveau : "eleve" ou "moyen". decide : clé de personne. lie : titre du livrable.
+     Liste proposée le 02-12-2026, à confirmer par Marc avant diffusion (voir « propose »). */
+  risquesPropose: true,
+  risques: [
+    { type: "blocage", niveau: "eleve", titre: "Budget des experts en vacation à arbitrer", decide: "valerie", echeance: "Avant la clôture budgétaire",
+      constat: "La validation du corpus juridique par des experts (avant le 15-01-2027) suppose un recours à des experts en vacation et un budget propre à DINA. Rien ne peut démarrer sans cet arbitrage.",
+      traiter: "Arbitrer le recours aux experts en vacation et le budget (demande préparée après l'échange avec la province Sud du 06-11).", lie: "Validation experte du contenu juridique : experts en vacation et budget propre à DINA" },
+    { type: "blocage", niveau: "eleve", titre: "Experts à identifier et dossiers de validation à envoyer", decide: "mnb", echeance: "Avant le 08-12 si possible (non confirmée)",
+      constat: "Les quatre dossiers (95 points, 38 textes) sont prêts. Les personnes ne sont pas encore trouvées et la liste des intervenants déjà sous contrat avec l'IFAP reste à dresser.",
+      traiter: "Trouver les experts, de préférence parmi les intervenants sous contrat (avenant), puis envoyer les dossiers.", lie: "Validation experte du contenu juridique : experts en vacation et budget propre à DINA" },
+    { type: "blocage", niveau: "moyen", titre: "Choix des employeurs pilotes et du nombre d'agents", decide: "valerie", echeance: "Avant le pilote de février 2027",
+      constat: "Le pilote vise 10 à 20 agents. Le choix des employeurs et la jauge par employeur ne sont pas faits ; un employeur pourrait prendre toutes les places.",
+      traiter: "Marie-Noëlle Blanck prépare la proposition, Valérie Salmon arbitre.", lie: "Choix des employeurs pilotes et jauge par employeur" },
+    { type: "blocage", niveau: "moyen", titre: "DINA dans Amon, catalogue et conventions", decide: "mnb", echeance: "Avant l'ouverture des inscriptions",
+      constat: "Le produit DINA n'est pas encore créé dans Amon ; aucun test de l'action asynchrone n'a été fait. Le site de l'IFAP n'afficherait pas les actions asynchrones (limitation à confirmer). Qui établit les conventions n'est pas arrêté.",
+      traiter: "Vérifier avec les pôles concernés, créer le produit, tester inscriptions et devis, arrêter le circuit site, Amon et LIANE.", lie: "Produit et action DINA dans Amon" },
+    { type: "blocage", niveau: "moyen", titre: "Tarif pour les employeurs non cotisants", decide: "valerie", echeance: "Avant l'ouverture à d'autres employeurs",
+      constat: "La politique de vente aux employeurs qui ne cotisent pas n'est pas définie.",
+      traiter: "Définir le tarif d'inscription à DINA pour ces employeurs.", lie: "Politique de vente aux employeurs non cotisants" },
+    { type: "risque", niveau: "eleve", titre: "Calendrier de janvier très serré", decide: "valerie", echeance: "15-01 au 28-02-2027",
+      constat: "Corpus validé au 15-01, modules relus du 22 au 31-01, test interne en janvier, pilote en février, ouverture mi-mars. Un retard sur les experts décale toute la chaîne. Les dates de janvier sont à confirmer.",
+      traiter: "Confirmer les dates avec les experts dès leur désignation ; prévoir un plan de repli (pilote décalé ou contenu signalé « en cours de validation »).", lie: "Validation experte du contenu juridique : experts en vacation et budget propre à DINA" },
+    { type: "risque", niveau: "moyen", titre: "Intégration dans LIANE : la partie la plus complexe", decide: "marc", echeance: "Test interne de janvier 2027",
+      constat: "Restent à tester le téléphone et la taille de sauvegarde de M2 à M5. M2 doit être allégé à 60 minutes. Les droits et rôles dépendent du service informatique. Les SCORM sont intégrés activité par activité.",
+      traiter: "Poursuivre les tests dans LIANE, valider les rôles et droits avec le service informatique, faire la recette (fonctionnement, pédagogie, accessibilité, mobile).", lie: "Test technique SCORM dans LIANE" },
+    { type: "risque", niveau: "moyen", titre: "Contenu juridique non validé au démarrage du pilote", decide: "marc", echeance: "Février 2027",
+      constat: "Si les experts ne passent pas à temps, le pilote démarrerait avec des contenus non validés. Onze points juridiques de M1 et M2 sont en attente d'un référent RH.",
+      traiter: "Soumettre la liste courte à un référent RH en attendant les experts ; à défaut, afficher « contenu en cours de validation » pendant le pilote.", lie: "Points juridiques à faire valider avant le pilote (M1, M2)" },
+    { type: "risque", niveau: "moyen", titre: "Production portée par une seule personne, en pause du 8 décembre au 1er janvier", decide: "valerie", echeance: "Du 08-12-2026 au 01-01-2027",
+      constat: "32 jours sont annoncés pour la production seule ; la concertation et les rencontres avec les employeurs viennent en plus. Pendant la pause, les relectures et validations en attente reposent sur Marie-Noëlle Blanck.",
+      traiter: "Fiches de validation A4 par module pour Marie-Noëlle ; réestimer la charge avec la direction à la reprise.", lie: "parcours" },
+    { type: "risque", niveau: "moyen", titre: "Accessibilité des productions à contrôler", decide: "marc", echeance: "Recette de janvier 2027",
+      constat: "Les PDF ont passé un contrôle automatique PDF/UA avec un outil non officiel ; l'essai avec un lecteur d'écran (NVDA) reste à faire.",
+      traiter: "Faire l'essai avec NVDA et le contrôle de la recette avant la mise à disposition des agents.", lie: "Recette : fonctionnement, pédagogie, accessibilité, mobile" }
+  ],
+
   /* Périmètres distincts : production = formation digitale intégrée et recettée dans LIANE ; deploiement = communication, pilotage du pilote et organisation administrative. Les cases de la matrice appartiennent toutes à la production. */
   /* Avancement global historique : chaque livrable et chaque case de la matrice du parcours comptent pour une unité.
      Part réalisée selon le statut ci-dessous. */

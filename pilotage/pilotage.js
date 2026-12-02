@@ -249,6 +249,27 @@
     $("mnb-resp-liste").innerHTML = resp.map(function (l) { return ligne(l, l.statut); }).join("");
   })();
 
+  /* Vue Direction : risques à traiter et points de blocage potentiels */
+  (function () {
+    var R = D.risques || [];
+    if (!$("risques-liste")) return;
+    var nomP = function (k) { return (D.personnes && D.personnes[k] && D.personnes[k].nom) || k || ""; };
+    var NIV = { eleve: "Élevé", moyen: "Moyen" };
+    $("risques-propose").hidden = !D.risquesPropose;
+    var bl = R.filter(function (r) { return r.type === "blocage"; }), ri = R.filter(function (r) { return r.type === "risque"; });
+    var el = R.filter(function (r) { return r.niveau === "eleve"; }).length;
+    $("risques-resume").innerHTML = [[bl.length, "points de blocage à lever"], [ri.length, "risques à traiter"], [el, "de niveau élevé"]].map(function (x) {
+      return '<div class="resume-item"><strong>' + x[0] + "</strong><span>" + esc(x[1]) + "</span></div>";
+    }).join("");
+    function carte(r) {
+      return '<div class="ligne-action risque risque-' + esc(r.niveau) + '"><div class="ligne-titre"><span class="pastille-niveau">' + esc(NIV[r.niveau] || r.niveau) + "</span> <strong>" + esc(r.titre) + "</strong></div>" +
+        "<small>" + esc(r.constat) + "</small>" +
+        "<small><strong>À traiter :</strong> " + esc(r.traiter) + "</small>" +
+        '<small class="ligne-note">Décision ou suite : ' + esc(nomP(r.decide)) + (r.echeance ? " · échéance : " + esc(r.echeance) : "") + "</small></div>";
+    }
+    $("risques-liste").innerHTML = "<h2>Points de blocage</h2>" + bl.map(carte).join("") + "<h2>Risques</h2>" + ri.map(carte).join("");
+  })();
+
   /* Vue Production : tâches de Marc en cours, visuels à produire */
   (function () {
     var fini = function (st) { return st === "valide" || st === "livre"; };
