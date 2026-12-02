@@ -35,7 +35,11 @@ window.DINA_PILOTAGE = {
     ],
     /* Production répartie par groupe de livrables (codes des catégories, plus « parcours » = modules, « moteur » = outil de production, « divers », « gestion » = gestion de projet : 2 h = 0,27 j à 7,5 h par jour).
        La somme doit faire passeJours. Répartition des saisies anciennes faite au mieux le 16-11, à corriger par Marc. */
-    productionParGroupe: { parcours: 5.96, cadrage: 2.31, ressources: 1.15, plateforme: 0.38, suivi: 0, communication: 1.14, administratif: 0, moteur: 1, divers: 0.38, gestion: 0.27 }
+    productionParGroupe: { parcours: 5.96, cadrage: 2.31, ressources: 1.15, plateforme: 0.38, suivi: 0, communication: 1.14, administratif: 0, moteur: 1, divers: 0.38, gestion: 0.27 },
+    /* Charge prévue par groupe, en jours temps plein : première répartition proposée le 02-12-2026, À CORRIGER par Marc.
+       Production (dans les 32 j) : parcours + cadrage + ressources + plateforme + moteur + gestion = 32. Hors budget de production : suivi du pilote, communication, administratif. */
+    prevuParGroupe: { parcours: 15, cadrage: 3, ressources: 5, plateforme: 5, moteur: 2, gestion: 2, suivi: 2, communication: 3, administratif: 2 },
+    prevuPropose: true
   },
 
   /* Risques et points de blocage, pour la direction (vue Direction). type : "blocage" (une décision ou une action attendue freine déjà

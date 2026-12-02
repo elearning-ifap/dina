@@ -365,3 +365,7 @@ a.global-barre:hover, a.global-barre:focus-visible { background: var(--gris-clai
 .risque-eleve { border-left: 4px solid #B42318; }
 .risque-eleve .pastille-niveau { background: #FDECEA; color: #8A1C12; }
 .risque-moyen { border-left: 4px solid var(--jaune, #FFCB00); }
+
+.jauge--charge { max-width: 100%; }
+.gr-charge { margin: .45rem 0 0; font-size: .8125rem; color: var(--texte-2); }
+.gr-charge strong { color: var(--anthracite); }

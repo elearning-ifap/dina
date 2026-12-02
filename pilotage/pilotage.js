@@ -343,12 +343,14 @@
     });
     if (D.backlog && D.backlog.items) groupes.push({ code: "moteur", titre: "Moteur et gabarits", texte: "Outil de production. Hors avancement global.", ancre: "t-backlog", perimetre: "production",
       etats: D.backlog.items.map(function (x) { return x.statut; }), unite: "évolutions", duree: duree(D.backlog.items), hors: true });
+    var PV = T.prevuParGroupe || {}, maxPV = Math.max.apply(null, Object.keys(PV).map(function (k) { return PV[k]; }).concat([1]));
     $("groupes").innerHTML = groupes.map(function (g) {
       var u = g.etats.filter(function (e) { return e !== "sans_objet"; });
       var faits = u.filter(function (e) { return e === "valide" || e === "livre"; }).length, pc = pourcent(g.etats);
       var j = PG[g.code];
       return '<a class="groupe' + (g.hors ? " groupe--hors" : "") + '" data-perimetre="' + (g.perimetre || "production") + '" href="#' + g.ancre + '"><div class="gr-tete"><h3>' + esc(g.titre) + '</h3><span class="gr-pc">' + pc + "<small>\u00a0%</small></span></div>" +
-        '<div class="jauge" role="img" aria-label="' + pc + ' %"><span style="width:' + pc + '%;--c:var(--turquoise)"></span></div>' +
+        '<div class="jauge jauge--charge" role="img" aria-label="' + pc + ' % d\u2019avancement, charge prévue ' + (PV[g.code] != null ? fr(PV[g.code]) + ' jours' : 'non renseignée') + '" style="width:' + (PV[g.code] != null ? Math.max(12, Math.round(100 * PV[g.code] / maxPV)) : 100) + '%"><span style="width:' + pc + '%;--c:var(--turquoise)"></span></div>' +
+        '<p class="gr-charge">Charge prévue : <strong>' + (PV[g.code] != null ? fr(PV[g.code]) + "\u00a0j" : "—") + "</strong>" + "</p>" +
         '<p class="gr-chiffres">' + faits + " / " + u.length + " " + g.unite + " validés ou livrés</p>" +
         '<p class="gr-temps"><span>' + (g.perimetre === "deploiement" ? "Temps périphérique" : "Temps de production") + ' : <strong>' + (j != null ? fr(j) + "\u00a0j" : "—") + "</strong></span><span>" + esc(g.duree.texte) + "</span></p>" +
         '<p class="gr-texte">' + esc(g.texte) + "</p></a>";
@@ -357,7 +359,7 @@
     var somme = Object.keys(PG).reduce(function (a, k) { return a + PG[k]; }, 0);
     $("groupes-note").textContent = "Temps saisi par groupe, en jours temps plein (production ou activités périphériques)" + (PG.gestion ? ", dont " + fr(PG.gestion) + " j de gestion de projet" : "") + (PG.divers ? ", plus " + fr(PG.divers) + " j de tâches diverses non rattachées" : "") +
       (T.passeJours != null && Math.abs(somme - T.passeJours) > 0.01 ? ". Attention : la répartition (" + fr(somme) + " j) ne fait pas le total saisi (" + fr(T.passeJours) + " j)." : ".") +
-      " Les pourcentages sont pondérés selon les statuts, comme dans la vue d’ensemble.";
+      " Les pourcentages sont pondérés selon les statuts, comme dans la vue d’ensemble. La longueur de chaque barre est proportionnelle à la charge prévue du groupe (en jours)." + (T.prevuPropose ? " Charges prévues : première répartition proposée, à confirmer." : "");
   })();
 
   /* Jalons */
