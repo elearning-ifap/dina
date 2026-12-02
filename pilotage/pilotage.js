@@ -207,7 +207,7 @@
   (function () {
     var n = compter(tous), faits = n.valide + n.livre, pc = pourcent(tous.map(function (l) { return l.statut; }));
     var T = D.temps || {};
-    var barres = [{ titre: "Parcours de l'agent", ancre: "t-parcours", etats: [].concat.apply([], D.parcours.map(function (p) { return p.etats; })) }]
+    var barres = [{ titre: "Modules du parcours (positionnement, prologue, M1 à M5, bilan)", ancre: "t-parcours", etats: [].concat.apply([], D.parcours.map(function (p) { return p.etats; })) }]
       .concat(D.categories.map(function (c) { return { titre: c.titre, ancre: "cat-" + c.code, etats: c.livrables.map(function (l) { return l.statut; }) }; }));
     var html = '<div class="global-chiffres"><div class="global-pc"><strong>' + pc + '<small> %</small></strong><span>Avancement global des livrables</span></div>' +
       '<div class="global-pc"><strong>' + faits + '<small> / ' + tous.length + '</small></strong><span>livrables validés ou livrés</span></div>' +
@@ -259,7 +259,7 @@
     }
     $("marc-cours").innerHTML = marc.length ? marc.map(ligne).join("") : '<p class="rien">Rien en cours.</p>';
     var vis = [];
-    D.categories.forEach(function (c) { if (c.code === "visuels") c.livrables.forEach(function (l) { if (!fini(l.statut)) vis.push(l); }); });
+    D.categories.forEach(function (c) { c.livrables.forEach(function (l) { if (l.visuel && !fini(l.statut)) vis.push(l); }); });
     $("visuels-produire").innerHTML = vis.length ? vis.map(function (l) { return ligne(l) + (l.note ? '<small class="ligne-note">' + esc(String(l.note).slice(0, 260)) + (String(l.note).length > 260 ? "…" : "") + "</small>" : ""); }).join("") : '<p class="rien">Tous les visuels sont livrés.</p>';
   })();
 
@@ -314,7 +314,7 @@
   /* Avancement par groupe de livrables : % pondéré, livrables faits, temps de production */
   (function () {
     var T = D.temps || {}, PG = T.productionParGroupe || {};
-    var groupes = [{ code: "parcours", titre: "Parcours de l'agent", texte: "Positionnement, prologue, 5 modules, bilan : les étapes de fabrication.", ancre: "t-parcours", perimetre: "production",
+    var groupes = [{ code: "parcours", titre: "Modules du parcours (positionnement, prologue, M1 à M5, bilan)", texte: "Fabrication de chaque module, du corpus à l'intégration dans Moodle : corpus, validation experte, scénario, storyboard, visuels, e-learning.", ancre: "t-parcours", perimetre: "production",
       etats: [].concat.apply([], D.parcours.map(function (p) { return p.etats; })), unite: "étapes de fabrication",
       duree: duree(D.parcours) }];
     D.categories.forEach(function (c, ic) {
