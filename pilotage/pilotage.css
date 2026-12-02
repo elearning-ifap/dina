@@ -369,3 +369,7 @@ a.global-barre:hover, a.global-barre:focus-visible { background: var(--gris-clai
 .jauge--charge { max-width: 100%; }
 .gr-charge { margin: .45rem 0 0; font-size: .8125rem; color: var(--texte-2); }
 .gr-charge strong { color: var(--anthracite); }
+
+.global-piste { min-width: 0; }
+.global-piste .jauge { max-width: 100%; }
+.global-charge { display: block; font-size: .75rem; color: var(--texte-2); font-weight: 400; }

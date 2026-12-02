@@ -207,15 +207,16 @@
   (function () {
     var n = compter(tous), faits = n.valide + n.livre, pc = pourcent(tous.map(function (l) { return l.statut; }));
     var T = D.temps || {};
-    var barres = [{ titre: "Modules du parcours (positionnement, prologue, M1 à M5, bilan)", ancre: "t-parcours", etats: [].concat.apply([], D.parcours.map(function (p) { return p.etats; })) }]
-      .concat(D.categories.map(function (c) { return { titre: c.titre, ancre: "cat-" + c.code, etats: c.livrables.map(function (l) { return l.statut; }) }; }));
+    var PV = T.prevuParGroupe || {}, maxPV = Math.max.apply(null, Object.keys(PV).map(function (k) { return PV[k]; }).concat([1]));
+    var barres = [{ code: "parcours", titre: "Modules du parcours (positionnement, prologue, M1 à M5, bilan)", ancre: "t-parcours", etats: [].concat.apply([], D.parcours.map(function (p) { return p.etats; })) }]
+      .concat(D.categories.map(function (c) { return { code: c.code, titre: c.titre, ancre: "cat-" + c.code, etats: c.livrables.map(function (l) { return l.statut; }) }; }));
     var html = '<div class="global-chiffres"><div class="global-pc"><strong>' + pc + '<small> %</small></strong><span>Avancement global des livrables</span></div>' +
       '<div class="global-pc"><strong>' + faits + '<small> / ' + tous.length + '</small></strong><span>livrables validés ou livrés</span></div>' +
       (T.prevuJours ? '<div class="global-pc"><strong>' + fr(T.passeJours) + '<small> j</small></strong><span>de temps saisi (production : ' + fr(T.prevuJours) + ' j prévus)</span></div>' : "") + "</div>" +
       '<div class="global-barres">' + barres.map(function (b) {
         var u = b.etats.filter(function (e) { return e !== "sans_objet"; }), f = u.filter(function (e) { return e === "valide" || e === "livre"; }).length, p = pourcent(b.etats);
-        return '<a class="global-barre" href="#' + b.ancre + '"><span class="global-nom">' + esc(b.titre) + '</span><div class="jauge" role="img" aria-label="' + p + ' %"><span style="width:' + p + '%;--c:var(--turquoise)"></span></div><b>' + p + ' %</b><small>' + f + " / " + u.length + "</small></a>";
-      }).join("") + '</div><p class="global-aide">Cliquez sur un groupe pour voir la liste de ses livrables.</p>';
+        return '<a class="global-barre" href="#' + b.ancre + '"><span class="global-nom">' + esc(b.titre) + (PV[b.code] != null ? '<small class="global-charge">Charge prévue : ' + fr(PV[b.code]) + '\u00a0j</small>' : "") + '</span><div class="global-piste"><div class="jauge" role="img" aria-label="' + p + ' % d\u2019avancement' + (PV[b.code] != null ? ', charge prévue ' + fr(PV[b.code]) + ' jours' : "") + '" style="width:' + (PV[b.code] != null ? Math.max(8, Math.round(100 * PV[b.code] / maxPV)) : 100) + '%"><span style="width:' + p + '%;--c:var(--turquoise)"></span></div></div><b>' + p + ' %</b><small>' + f + " / " + u.length + "</small></a>";
+      }).join("") + '</div><p class="global-aide">Cliquez sur un groupe pour voir la liste de ses livrables. La longueur de chaque barre est proportionnelle à la charge prévue du groupe, en jours.</p>';
     $("global").innerHTML = html;
     Array.prototype.forEach.call(document.querySelectorAll("a.global-barre"), function (a) { a.addEventListener("click", function () { setTimeout(suivre, 0); }); });
   })();
