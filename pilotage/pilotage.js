@@ -256,9 +256,9 @@
     var nomP = function (k) { return (D.personnes && D.personnes[k] && D.personnes[k].nom) || k || ""; };
     var NIV = { eleve: "Élevé", moyen: "Moyen" };
     $("risques-propose").hidden = !D.risquesPropose;
-    var bl = R.filter(function (r) { return r.type === "blocage"; }), ri = R.filter(function (r) { return r.type === "risque"; });
+    var bl = R.filter(function (r) { return r.type === "blocage"; }), ri = R.filter(function (r) { return r.type === "risque"; }), vi = R.filter(function (r) { return r.type === "vigilance"; });
     var el = R.filter(function (r) { return r.niveau === "eleve"; }).length;
-    $("risques-resume").innerHTML = [[bl.length, "points de blocage à lever"], [ri.length, "risques à traiter"], [el, "de niveau élevé"]].map(function (x) {
+    $("risques-resume").innerHTML = [[bl.length, "points de blocage à lever"], [ri.length, "risques à traiter"], [vi.length, "point de vigilance"], [el, "de niveau élevé"]].map(function (x) {
       return '<div class="resume-item"><strong>' + x[0] + "</strong><span>" + esc(x[1]) + "</span></div>";
     }).join("");
     function carte(r) {
@@ -267,7 +267,7 @@
         "<small><strong>À traiter :</strong> " + esc(r.traiter) + "</small>" +
         '<small class="ligne-note">Décision ou suite : ' + esc(nomP(r.decide)) + (r.echeance ? " · échéance : " + esc(r.echeance) : "") + "</small></div>";
     }
-    $("risques-liste").innerHTML = "<h2>Points de blocage</h2>" + bl.map(carte).join("") + "<h2>Risques</h2>" + ri.map(carte).join("");
+    $("risques-liste").innerHTML = "<h2>Points de blocage</h2>" + bl.map(carte).join("") + "<h2>Risques</h2>" + ri.map(carte).join("") + "<h2>À garder en ligne de mire</h2>" + vi.map(carte).join("");
   })();
 
   /* Vue Production : tâches de Marc en cours, visuels à produire */
@@ -355,7 +355,7 @@
     }).join("");
     activerVue(document.body.getAttribute("data-vue") || "ensemble", false);
     var somme = Object.keys(PG).reduce(function (a, k) { return a + PG[k]; }, 0);
-    $("groupes-note").textContent = "Temps saisi par groupe, en jours temps plein (production ou activités périphériques)" + (PG.divers ? ", plus " + fr(PG.divers) + " j de tâches diverses non rattachées" : "") +
+    $("groupes-note").textContent = "Temps saisi par groupe, en jours temps plein (production ou activités périphériques)" + (PG.gestion ? ", dont " + fr(PG.gestion) + " j de gestion de projet" : "") + (PG.divers ? ", plus " + fr(PG.divers) + " j de tâches diverses non rattachées" : "") +
       (T.passeJours != null && Math.abs(somme - T.passeJours) > 0.01 ? ". Attention : la répartition (" + fr(somme) + " j) ne fait pas le total saisi (" + fr(T.passeJours) + " j)." : ".") +
       " Les pourcentages sont pondérés selon les statuts, comme dans la vue d’ensemble.";
   })();
