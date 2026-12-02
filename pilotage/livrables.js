@@ -325,7 +325,7 @@ window.DINA_PILOTAGE = {
         { titre: "Bilan du pilote", lot: "L8", statut: "a_faire", qui: "mnb", echeance: "Mars 2027" }
       ] },
 
-    { code: "communication", titre: "Communication et accompagnement", perimetre: "deploiement", texte: "Faire connaître DINA et accompagner les agents. 16-11 : Marie-Noëlle Blanck propose de reprendre la communication avec Marie-Françoise Pierre, pour que Marc se consacre à LIANE.",
+    { code: "communication", titre: "Communication et marketing", perimetre: "communication", texte: "Faire connaître DINA et accompagner les agents. 16-11 : Marie-Noëlle Blanck propose de reprendre la communication avec Marie-Françoise Pierre, pour que Marc se consacre à LIANE.",
       livrables: [
         { titre: "Stratégie de communication", lot: "L9", statut: "a_valider", qui: "marc", valide: "mfp", attente: "mfp", note: "Document de travail, version 0.1.", lien: "https://drive.google.com/file/d/1tzBDVqkObUqxBmc5h-dvG3qUkqEoeI53/view", lienTexte: "Stratégie v0.1" },
         { titre: "Stratégie de déploiement et d'adoption (marketing)", lot: "L9", statut: "a_valider", qui: "marc", valide: "mfp", attente: "mfp", note: "Document de travail, version 0.2. À ajouter : des temps de lien hors parcours (webinaires, petits-déjeuners), demande forte de la province Sud.", lien: "https://drive.google.com/file/d/1nx1eXCvQSQ6qcx93KbCCzBHqbL9L6H4o/view", lienTexte: "Stratégie v0.2" },
@@ -336,15 +336,18 @@ window.DINA_PILOTAGE = {
         { titre: "Visuels de lancement (affiches, bannières, écrans)", lot: "L9", statut: "a_valider", qui: "marc", valide: "mfp", attente: "mfp", note: "Version 0.1.", lien: "https://drive.google.com/drive/folders/1WbTczeUsrTDD7UW7OyYjo3fP00EovCfe", lienTexte: "Dossier des visuels" },
         { titre: "Vidéo de présentation", lot: "L9", statut: "en_cours", qui: "marc", valide: "mfp", note: "Maquette 0.2." },
         { titre: "Kit d'invitation des agents", lot: "L9", statut: "a_faire", qui: "mnb", valide: "mfp", echeance: "Janvier 2027" },
+        { titre: "Page DINA sur ifap.nc", lot: "L9", statut: "a_faire", qui: "mfp", note: "Après le pilote." },
+        { titre: "Un nom pour les agents qui ont suivi DINA", lot: "L9", statut: "a_faire", qui: "marc", valide: "mfp", note: "Idée du 16-11 : un nom qui crée un sentiment d'appartenance, sans ironie possible." }
+      ] },
+
+    { code: "accompagnement", titre: "Accompagnement des agents et des employeurs", perimetre: "deploiement", texte: "Assistance, accueil et suivi des agents.", livrables: [
         { titre: "Guide des correspondants RH", lot: "L9", statut: "a_faire", qui: "mnb", echeance: "Janvier 2027" },
         { titre: "Fiche pour l'encadrant de proximité", lot: "L9", statut: "a_faire", qui: "mnb", echeance: "Janvier 2027" },
         { titre: "FAQ sur la plateforme", lot: "L9", statut: "en_cours", qui: "marc", valide: "mnb", note: "En pause depuis le 10-11 : relève de la communication. 18-11 : la page « Aide et FAQ » est en ligne dans le cours masqué (33 questions, 7 thèmes, voir « Rubrique d'aide et FAQ dans le cours »), mise à jour des décisions récentes. Restent les points « à valider » de la v0.1 et l'alignement sur la durée estimée à 8 h et le caractère non obligatoire de DINA.", lien: "https://drive.google.com/file/d/1DQxsuZzGc4HM0VN79QWl6hONZG9zg8vY/view", lienTexte: "FAQ v0.1" },
         { titre: "Fiche réflexe d'assistance", lot: "L9", statut: "a_faire", qui: "mnb", note: "Premier niveau : pôle stagiaires et coordonnateurs." },
         { titre: "Relances et messages de soutien", lot: "L9", statut: "a_faire", qui: "mnb", echeance: "Février 2027" },
-        { titre: "Webinaire d'accueil des agents", lot: "L9", statut: "a_faire", qui: "mnb", note: "Présente dès le départ la boîte à outils, les fiches outils et les badges. À annoncer aussi dans les supports de communication. À préciser : contenu, public, moment." },
-        { titre: "Page DINA sur ifap.nc", lot: "L9", statut: "a_faire", qui: "mfp", note: "Après le pilote." },
-        { titre: "Un nom pour les agents qui ont suivi DINA", lot: "L9", statut: "a_faire", qui: "marc", valide: "mfp", note: "Idée du 16-11 : un nom qui crée un sentiment d'appartenance, sans ironie possible." }
-      ] },
+        { titre: "Webinaire d'accueil des agents", lot: "L9", statut: "a_faire", qui: "mnb", note: "Présente dès le départ la boîte à outils, les fiches outils et les badges. À annoncer aussi dans les supports de communication. À préciser : contenu, public, moment." }
+    ] },
 
     { code: "administratif", titre: "Suivi administratif et financier (Amon, inscriptions, conventions, attestation)", perimetre: "deploiement", texte: "Ce qui fait exister DINA dans la gestion de l'IFAP : produit, inscriptions, conventions, attestation. Ouvert le 16-11 (D153).",
       livrables: [

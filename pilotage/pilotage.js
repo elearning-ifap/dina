@@ -101,9 +101,9 @@
   /* Indicateurs : deux périmètres, préparation Moodle et temps de production strict. */
   (function () {
     var P = D.ponderation || { a_faire: 0, en_cours: 0.5, a_valider: 0.8, valide: 1, livre: 1 };
-    var prod = [], dep = [];
+    var prod = [], dep = [], com = [];
     D.categories.forEach(function (c) {
-      c.livrables.forEach(function (l) { (c.perimetre === "deploiement" ? dep : prod).push(l); });
+      c.livrables.forEach(function (l) { (c.perimetre === "communication" ? com : c.perimetre === "deploiement" ? dep : prod).push(l); });
     });
     function progression(unites) {
       return unites.length ? Math.round(100 * unites.reduce(function (n, statut) {
@@ -114,7 +114,7 @@
     D.parcours.forEach(function (p) { p.etats.forEach(function (e) { if (e !== "sans_objet") etapes.push(e); }); });
     var prodUnites = prod.map(function (l) { return l.statut; }).concat(etapes);
     var depUnites = dep.map(function (l) { return l.statut; });
-    var avanceProd = progression(prodUnites), avanceDep = progression(depUnites);
+    var avanceProd = progression(prodUnites), avanceDep = progression(depUnites), avanceCom = progression(com.map(function(l){return l.statut;}));
     var colonnesMoodle = (D.etapesFabrication || []).indexOf("Intégration Moodle");
     var integrables = D.parcours.filter(function (p) {
       return colonnesMoodle >= 0 && p.etats[colonnesMoodle] !== "sans_objet";
@@ -177,11 +177,19 @@
         fr(T.passeJours + concertation) + ' j</strong></p></article>';
     }
     $("indicateurs").innerHTML = html;
+    var cards = $("indicateurs").querySelectorAll(".indicateur");
+    if(cards[2]) cards[2].hidden = true;
+    if(cards[4]) cards[4].hidden = true;
+    if(cards[5]) cards[5].hidden = true;
+    var comCard = document.createElement("article"); comCard.className = "indicateur"; comCard.innerHTML = '<h3>Communication et marketing</h3><p class="grand">' + avanceCom + '<small> %</small></p>' + jauge(avanceCom, "var(--turquoise)") + '<p class="explication">' + com.length + ' livrables suivis</p>'; $("indicateurs").insertBefore(comCard, cards[2] || null);
     function resume(id, items) {
       $(id).innerHTML = items.map(function (item) { return '<div class="resume-item"><strong>' + esc(item[0]) + '</strong><span>' + esc(item[1]) + '</span></div>'; }).join("");
     }
     resume("resume-production", [[avanceProd+" %","Avancement pédagogique et numérique"],(I ? [compteJalons.reglee+" / "+I.activites.length,"Activités SCORM prêtes dans LIANE"] : [integres+" / "+integrables.length,"Étapes intégrées dans LIANE"]),[T && T.prevuJours ? fr(T.prevuJours-passeProduction)+" j" : "—","Budget de production restant"]]);
-    resume("resume-deploiement", [[avanceDep+" %","Avancement du déploiement"],[dep.filter(function(l){return l.statut==="valide"||l.statut==="livre";}).length+" / "+dep.length,"Livrables terminés"],[T && T.prevuJours ? fr(peripherique)+" j" : "—","Temps périphérique mobilisé"]]);
+    resume("resume-communication", [[avanceCom+" %","Avancement estimé"],[com.filter(function(l){return l.statut==="valide"||l.statut==="livre";}).length+" / "+com.length,"Livrables terminés"]]);
+    var R = D.risques || [], next = D.jalons.filter(function(x){return x.etat==="a_venir" && !x.pause;})[0], ouverture = D.jalons[D.jalons.length-1];
+    resume("bandeau-commun", [[R.some(function(r){return r.type==="blocage";})?"À surveiller":"Aucun blocage recensé","Situation selon les risques enregistrés"],[ouverture.date,"Ouverture cible (prévisionnelle)"],[next ? next.date : "—",next ? next.titre : "Prochain jalon"],[R.filter(function(r){return r.type==="blocage";}).length,"Blocages recensés"]]);
+    resume("resume-deploiement", [[avanceDep+" %","Avancement du déploiement"],[dep.filter(function(l){return l.statut==="valide"||l.statut==="livre";}).length+" / "+dep.length,"Livrables terminés"],[T && T.prevuJours ? fr(peripherique)+" j" : "—","Temps périphérique total (tous chantiers)"]]);
   })();
 
   /* Synthèse */
@@ -224,23 +232,23 @@
   /* Vue Marie-Noëlle : ce qu'elle doit relire ou valider, avec les liens */
   (function () {
     var fini = function (st) { return st === "valide" || st === "livre"; };
-    var arelire = [], resp = [];
+    var arelire = [], resp = [], finis = [];
     tous.forEach(function (l) {
-      if (fini(l.statut)) return;
+      if (fini(l.statut)) { if(l.valide==="mnb" || l.qui==="mnb") finis.push(l); return; }
       var att = [].concat(l.attente || []);
       if (att.indexOf("mnb") >= 0 || (l.valide === "mnb" && l.statut === "a_valider")) arelire.push(l);
       else if (l.qui === "mnb") resp.push(l);
     });
     var actions = [];
-    D.parcours.forEach(function (p) { (p.actions || []).forEach(function (a) { if ([].concat(a.qui || []).indexOf("mnb") >= 0) actions.push({ titre: p.code + " : " + a.titre, doc: a.doc, docTexte: a.docTexte, liens: a.liens }); }); });
-    (D.actions || []).forEach(function (a) { if ([].concat(a.attente || []).indexOf("mnb") >= 0) actions.push({ titre: a.titre, doc: a.doc, docTexte: a.docTexte, liens: a.liens, note: a.note }); });
+    D.parcours.forEach(function (p) { (p.actions || []).forEach(function (a) { if ([].concat(a.qui || []).indexOf("mnb") >= 0) actions.push({ titre: p.code + " : " + a.titre, doc: a.doc, docTexte: a.docTexte, lien: a.lien, lienTexte: a.lienTexte, liens: a.liens, echeance: a.echeance || p.echeance, note: a.note }); }); });
+    (D.actions || []).forEach(function (a) { if ([].concat(a.attente || []).indexOf("mnb") >= 0) actions.push({ titre: a.titre, doc: a.doc, docTexte: a.docTexte, lien: a.lien, lienTexte: a.lienTexte, liens: a.liens, note: a.note, echeance: a.echeance }); });
     function ligne(o, statut) {
       return '<div class="ligne-action"><div class="ligne-titre">' + (statut ? puce(statut) + " " : "") + "<strong>" + esc(o.titre) + "</strong>" +
-        (o.echeance ? '<small> · échéance : ' + esc(o.echeance) + "</small>" : "") + "</div>" +
+        (o.echeance ? '<small> · échéance : ' + esc(o.echeance) + "</small>" : ' <small> · échéance à préciser</small>') + "</div>" +
         (o.note ? "<small>" + esc(String(o.note).slice(0, 220)) + (String(o.note).length > 220 ? "…" : "") + "</small>" : "") +
         '<div class="ligne-liens">' + ouvrir(o, true) + (o._lie ? " " + o._lie : "") + "</div></div>";
     }
-    var sansLien = arelire.filter(function (l) { return !l.lien && !l.doc && !(l.liens || []).length; }).length + actions.filter(function (a) { return !a.doc && !(a.liens || []).length; }).length;
+    var sansLien = arelire.filter(function (l) { return !l.lien && !l.doc && !(l.liens || []).length; }).length + actions.filter(function (a) { return !a.doc && !a.lien && !(a.liens || []).length; }).length;
     $("mnb-resume").innerHTML = [[arelire.length + actions.length, "éléments à relire, valider ou conduire"], [sansLien, "sans lien vers le document"], [resp.length, "livrables dont elle est responsable (repliés)"]].map(function (x) {
       return '<div class="resume-item"><strong>' + x[0] + "</strong><span>" + esc(x[1]) + "</span></div>";
     }).join("");
@@ -248,6 +256,7 @@
       "<h2>Actions des modules</h2>" + (actions.length ? actions.map(function (a) { return ligne(a); }).join("") : '<p class="rien">Aucune action.</p>');
     $("mnb-resp-titre").textContent = "Livrables dont Marie-Noëlle est responsable (" + resp.length + ")";
     $("mnb-resp-liste").innerHTML = resp.map(function (l) { return ligne(l, l.statut); }).join("");
+    $("mnb-finis").innerHTML = finis.map(function(l){return ligne(l,l.statut);}).join("") || '<p>Aucun élément terminé.</p>';
   })();
 
   /* Vue Direction : risques à traiter et points de blocage potentiels */
@@ -281,7 +290,7 @@
     }
     $("marc-cours").innerHTML = marc.length ? marc.map(ligne).join("") : '<p class="rien">Rien en cours.</p>';
     var vis = [];
-    D.categories.forEach(function (c) { c.livrables.forEach(function (l) { if (l.visuel && !fini(l.statut)) vis.push(l); }); });
+    D.categories.forEach(function (c) { c.livrables.forEach(function (l) { if (l._perimetre === "production" && l.visuel && !fini(l.statut)) vis.push(l); }); });
     $("visuels-produire").innerHTML = vis.length ? vis.map(function (l) { return ligne(l) + (l.note ? '<small class="ligne-note">' + esc(String(l.note).slice(0, 260)) + (String(l.note).length > 260 ? "…" : "") + "</small>" : ""); }).join("") : '<p class="rien">Tous les visuels sont livrés.</p>';
   })();
 
@@ -290,7 +299,7 @@
   var boutonsVues = Array.prototype.slice.call(document.querySelectorAll("[data-vue-bouton]"));
   var sectionsVues = Array.prototype.slice.call(document.querySelectorAll("[data-vues]"));
   function activerVue(vue, changerURL) {
-    if (["ensemble", "mnb", "production", "deploiement"].indexOf(vue) < 0) vue = "ensemble";
+    if (["ensemble", "mnb", "production", "deploiement", "communication"].indexOf(vue) < 0) vue = "ensemble";
     boutonsVues.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-vue-bouton") === vue)); });
     sectionsVues.forEach(function (el) { el.hidden = el.getAttribute("data-vues").split(" ").indexOf(vue) < 0; });
     document.body.setAttribute("data-vue", vue);
@@ -305,7 +314,7 @@
     if (changerURL) { history.replaceState(null, "", location.pathname + location.search + "#vue-" + vue); window.scrollTo({ top: 0, behavior: "smooth" }); }
   }
   boutonsVues.forEach(function (b) { b.addEventListener("click", function () { activerVue(b.getAttribute("data-vue-bouton"), true); }); });
-  activerVue((location.hash.match(/^#vue-(ensemble|mnb|production|deploiement)$/) || [])[1] || "ensemble", false);
+  activerVue((location.hash.match(/^#vue-(ensemble|mnb|production|deploiement|communication)$/) || [])[1] || "ensemble", false);
 
   /* Priorités explicites : fondées sur les actions existantes et les validations en attente. */
   (function () {
@@ -353,7 +362,7 @@
         '<div class="jauge jauge--charge" role="img" aria-label="' + pc + ' % d\u2019avancement, charge prévue ' + (PV[g.code] != null ? fr(PV[g.code]) + ' jours' : 'non renseignée') + '" style="width:' + (PV[g.code] != null ? Math.max(12, Math.round(100 * PV[g.code] / maxPV)) : 100) + '%"><span style="width:' + pc + '%;--c:var(--turquoise)"></span></div>' +
         '<p class="gr-charge">Charge prévue : <strong>' + (PV[g.code] != null ? fr(PV[g.code]) + "\u00a0j" : "—") + "</strong>" + "</p>" +
         '<p class="gr-chiffres">' + faits + " / " + u.length + " " + g.unite + " validés ou livrés</p>" +
-        '<p class="gr-temps"><span>' + (g.perimetre === "deploiement" ? "Temps périphérique" : "Temps de production") + ' : <strong>' + (j != null ? fr(j) + "\u00a0j" : "—") + "</strong></span><span>" + esc(g.duree.texte) + "</span></p>" +
+        '<p class="gr-temps"><span>' + (g.perimetre !== "production" ? "Temps périphérique" : "Temps de production") + ' : <strong>' + (j != null ? fr(j) + "\u00a0j" : "—") + "</strong></span><span>" + esc(g.duree.texte) + "</span></p>" +
         '<p class="gr-texte">' + esc(g.texte) + "</p></a>";
     }).join("");
     activerVue(document.body.getAttribute("data-vue") || "ensemble", false);
@@ -365,9 +374,9 @@
 
   /* Jalons */
   $("jalons").style.setProperty("--n", D.jalons.length);
-  $("jalons").innerHTML = D.jalons.map(function (j) {
+  $("jalons").innerHTML = D.jalons.filter(function(j){return j.etat !== "franchi";}).map(function (j) {
     return '<li class="jalon jalon--' + j.etat + (j.pause ? " jalon--pause" : "") + '">' +
-      '<span class="jalon-date">' + esc(j.date) + "</span><h3>" + esc(j.titre) + "</h3><p>" + esc(j.texte) + "</p></li>";
+      '<span class="jalon-date">' + esc(j.date) + " · prévision / à confirmer</span><h3>" + esc(j.titre) + "</h3><p>" + esc(j.texte) + "</p></li>";
   }).join("");
 
   /* En attente de : les actions sont ventilées selon leur livrable de rattachement. */
@@ -429,7 +438,7 @@
       var pc = pourcentEtape(p);
       var acts = (p.actions || []);
       var blocActions = '<div class="m-actions"><h4>Actions à conduire</h4>' + (acts.length ? "<ul>" + acts.map(function (a) {
-          return "<li><span>" + esc(a.titre) + "</span>" + (a.doc ? ' <a class="lien-doc" href="' + esc(a.doc) + '" target="_blank" rel="noopener">' + esc(a.docTexte || "Ouvrir le document") + "</a>" : "") + (a.qui ? '<span class="m-qui">' + esc([].concat(a.qui).map(nom).join(", ")) + "</span>" : "") +
+          return "<li><span>" + esc(a.titre) + "</span>" + ouvrir(a,false) + (a.echeance ? '<small> · Échéance : ' + esc(a.echeance) + "</small>" : '<small> · Échéance à préciser</small>') + (a.qui ? '<span class="m-qui">' + esc([].concat(a.qui).map(nom).join(", ")) + "</span>" : "") +
             '<span class="lies">' + liens(a.lie, p.code + " : « " + a.titre + " »") + "</span></li>";
         }).join("") + "</ul>" : '<p class="rien">Aucune action renseignée.</p>') + "</div>";
       return '<div class="m-ligne" id="' + p._id + '"><div class="m-titre"><span class="code">' + esc(p.code) + "</span><strong>" + esc(p.titre) + "</strong>" +
@@ -481,12 +490,12 @@
         '<ul class="liste">' + c.livrables.map(function (l) {
           var meta = ['<span class="lot">' + esc(l.lot) + "</span>", "Responsable : " + esc(nom(l.qui))];
           if (l.valide) meta.push("Validation : " + esc(nom(l.valide)));
-          if (l.echeance) meta.push("Échéance : " + esc(l.echeance));
-          if (l.lien) meta.push('<a class="lien-doc" href="' + esc(l.lien) + '" target="_blank" rel="noopener">' + esc(l.lienTexte || "Ouvrir le document") + "</a>");
+          meta.push(l.echeance ? "Échéance : " + esc(l.echeance) : "Échéance à préciser");
+          if (l.lien || l.doc || (l.liens || []).length) meta.push(ouvrir(l,false));
           meta.push(l.duree != null ? "Durée prévue : " + fr(l.duree) + "\u00a0j" : '<span class="a-estimer">Durée à estimer</span>');
           return '<li class="livrable" id="' + l._id + '" data-statut="' + l.statut + '"><span class="livrable-titre">' + esc(l.titre) + "</span>" + puce(l.statut) +
             '<div class="livrable-meta">' + meta.join("<span aria-hidden=\"true\">·</span>") + "</div>" +
-            (l.note ? '<p class="livrable-note">' + esc(l.note) + "</p>" : "") + "</li>";
+            (l.note ? '<details class="livrable-note"><summary>Détail</summary><p>' + esc(l.note) + "</p></details>" : "") + "</li>";
         }).join("") + '<li class="vide" hidden>Aucun livrable avec ce statut.</li></ul></details>';
     }).join("");
     activerVue(document.body.getAttribute("data-vue") || "ensemble", false);
@@ -527,7 +536,7 @@
   /* Suivre un lien vers un livrable : ouvrir sa catégorie et le mettre en évidence */
   function suivre() {
     var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
-    if (/^vue-(ensemble|mnb|production|deploiement)$/.test(id)) { activerVue(id.slice(4), false); return; }
+    if (/^vue-(ensemble|mnb|production|deploiement|communication)$/.test(id)) { activerVue(id.slice(4), false); return; }
     var el = document.getElementById(id); if (!el) return;
     if (el.closest && el.closest("[data-vues]")) {
       var bloc = el.closest("[data-vues]");

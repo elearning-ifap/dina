@@ -373,3 +373,6 @@ a.global-barre:hover, a.global-barre:focus-visible { background: var(--gris-clai
 .global-piste { min-width: 0; }
 .global-piste .jauge { max-width: 100%; }
 .global-charge { display: block; font-size: .75rem; color: var(--texte-2); font-weight: 400; }
+
+/* Pilotage : cinq vues, détails à la demande. */
+[hidden]{display:none!important}.navigation-vues{flex-wrap:wrap}.livrable-note summary{cursor:pointer}.tete details>summary{cursor:pointer;margin:.8rem 0}.vue-resume{margin-block:1rem}.ligne-action small{overflow-wrap:anywhere}
