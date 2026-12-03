@@ -156,14 +156,14 @@
       var conso = Math.round(100 * passeProduction / T.prevuJours), reste = T.prevuJours - passeProduction;
       var ecart = conso - avanceProd;
       html += '<article class="indicateur"><h3>Temps de production pédagogique et numérique</h3><p class="grand">' +
-        fr(passeProduction) + '<small> j sur ' + fr(T.prevuJours) + ' j prévus</small></p>' +
+        fr(passeProduction) + '<small> j sur ' + fr(T.prevuJours) + ' j prévus</small></p><p class="explication">' + fr(passeProduction*7.5) + ' h consommées · ' + fr(reste*7.5) + ' h restantes</p>' +
         jauge(conso, conso > 100 ? "var(--rouge)" : "var(--bleu-progression)") +
         '<p class="explication">' + conso + ' % consommés · <strong>' + fr(reste) + ' j restants</strong></p></article>';
       var C = T.concertation || {};
       var equipe = C.equipe || 0, employeurs = C.employeurs || 0, preparation = C.preparation || 0;
       var concertation = equipe + employeurs + preparation;
       html += '<article class="indicateur"><h3>Réunions, concertation et préparation</h3><p class="grand">' +
-        fr(concertation) + '<small> j hors budget de production</small></p>' +
+        fr(concertation) + '<small> j hors budget de production</small></p><p class="explication">' + fr(concertation*7.5) + ' h</p>' +
         '<div class="jauge jauge--repartition" role="img" aria-label="Répartition du temps de concertation"><span style="width:' +
         (concertation ? 100 * equipe / concertation : 0) + '%;--c:var(--jaune)"></span><span style="width:' +
         (concertation ? 100 * employeurs / concertation : 0) + '%;--c:var(--bleu-progression)"></span><span style="width:' +
@@ -171,17 +171,14 @@
         '<p class="explication">Équipe : ' + fr(equipe) + ' j · Employeurs : ' + fr(employeurs) +
         ' j · Préparation : ' + fr(preparation) + ' j</p></article>';
       html += '<article class="indicateur"><h3>Temps consacré aux activités périphériques</h3><p class="grand">' +
-        fr(peripherique) + '<small> j hors production</small></p>' +
+        fr(peripherique) + '<small> j hors production</small></p><p class="explication">' + fr(peripherique*7.5) + ' h · base de 7,5 h/j</p>' +
         '<div class="jauge" role="img" aria-label="Temps périphérique non imputé au budget de production"><span style="width:100%;--c:var(--gris)"></span></div>' +
         '<p class="explication">Communication et autres actions · total DINA : <strong>' +
-        fr(T.passeJours + concertation) + ' j</strong></p></article>';
+        fr(T.passeJours + concertation) + ' j (' + fr((T.passeJours + concertation)*7.5) + ' h)</strong></p></article>';
     }
     $("indicateurs").innerHTML = html;
     var cards = $("indicateurs").querySelectorAll(".indicateur");
-    if(cards[2]) cards[2].hidden = true;
-    if(cards[4]) cards[4].hidden = true;
-    if(cards[5]) cards[5].hidden = true;
-    var comCard = document.createElement("article"); comCard.className = "indicateur"; comCard.innerHTML = '<h3>Communication et marketing</h3><p class="grand">' + avanceCom + '<small> %</small></p>' + jauge(avanceCom, "var(--turquoise)") + '<p class="explication">' + com.length + ' livrables suivis</p>'; $("indicateurs").insertBefore(comCard, cards[2] || null);
+    for(var ci=0;ci<3;ci++) if(cards[ci]) cards[ci].hidden = true;
     function resume(id, items) {
       $(id).innerHTML = items.map(function (item) { return '<div class="resume-item"><strong>' + esc(item[0]) + '</strong><span>' + esc(item[1]) + '</span></div>'; }).join("");
     }
@@ -299,7 +296,7 @@
   var boutonsVues = Array.prototype.slice.call(document.querySelectorAll("[data-vue-bouton]"));
   var sectionsVues = Array.prototype.slice.call(document.querySelectorAll("[data-vues]"));
   function activerVue(vue, changerURL) {
-    if (["ensemble", "mnb", "production", "deploiement", "communication"].indexOf(vue) < 0) vue = "ensemble";
+    if (["ensemble", "mnb", "production", "deploiement", "communication", "specifications"].indexOf(vue) < 0) vue = "ensemble";
     boutonsVues.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-vue-bouton") === vue)); });
     sectionsVues.forEach(function (el) { el.hidden = el.getAttribute("data-vues").split(" ").indexOf(vue) < 0; });
     document.body.setAttribute("data-vue", vue);
@@ -314,7 +311,7 @@
     if (changerURL) { history.replaceState(null, "", location.pathname + location.search + "#vue-" + vue); window.scrollTo({ top: 0, behavior: "smooth" }); }
   }
   boutonsVues.forEach(function (b) { b.addEventListener("click", function () { activerVue(b.getAttribute("data-vue-bouton"), true); }); });
-  activerVue((location.hash.match(/^#vue-(ensemble|mnb|production|deploiement|communication)$/) || [])[1] || "ensemble", false);
+  activerVue((location.hash.match(/^#vue-(ensemble|mnb|production|deploiement|communication|specifications)$/) || [])[1] || "ensemble", false);
 
   /* Priorités explicites : fondées sur les actions existantes et les validations en attente. */
   (function () {
@@ -381,7 +378,7 @@
 
   /* En attente de : les actions sont ventilées selon leur livrable de rattachement. */
   function rendreAttentes(vue) {
-    if (vue === "ensemble" || vue === "mnb") return;
+    if (vue === "ensemble" || vue === "mnb" || vue === "specifications") return;
     function perimetres(lie) { return [].concat(lie || []).map(function(c){return parTitre[c] ? parTitre[c]._perimetre : (parCode[c] || c === "parcours" ? "production" : null);}).filter(Boolean); }
     var parPersonne = {};
     Object.keys(D.personnes).forEach(function (k) { parPersonne[k] = []; });
@@ -417,6 +414,9 @@
                       : '<p class="rien">Rien en attente pour l\'instant.</p>') + "</article>";
     }).join("");
   }
+
+  /* Spécifications : références existantes, sans duplication des données. */
+  $("specifications-liste").innerHTML = D.categories.filter(function(c){return c.code==="cadrage"||c.code==="plateforme";}).map(function(c){return "<h2>"+esc(c.titre)+"</h2>"+c.livrables.map(function(l){return '<div class="ligne-action"><div class="ligne-titre">'+puce(l.statut)+" <strong>"+esc(l.titre)+"</strong></div><small>Responsable : "+esc(nom(l.qui))+" · "+esc(l.echeance||"Échéance à préciser")+"</small>"+(l.note?'<details><summary>Spécification ou contexte</summary><p>'+esc(l.note)+"</p></details>":"")+'<div class="ligne-liens">'+ouvrir(l,false)+' <a class="lien-livrable" href="#'+l._id+'">Voir le livrable</a></div></div>';}).join("");}).join("");
 
   /* Matrice du parcours */
   (function () {
@@ -536,17 +536,17 @@
   /* Suivre un lien vers un livrable : ouvrir sa catégorie et le mettre en évidence */
   function suivre() {
     var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
-    if (/^vue-(ensemble|mnb|production|deploiement|communication)$/.test(id)) { activerVue(id.slice(4), false); return; }
+    if (/^vue-(ensemble|mnb|production|deploiement|communication|specifications)$/.test(id)) { activerVue(id.slice(4), false); return; }
     var el = document.getElementById(id); if (!el) return;
     if (el.closest && el.closest("[data-vues]")) {
       var bloc = el.closest("[data-vues]");
       var sections = bloc.getAttribute("data-vues").split(" ");
       var categorie = el.closest(".categorie[data-perimetre]");
       if (categorie && (categorie.hidden || bloc.hidden)) activerVue(categorie.getAttribute("data-perimetre"), false);
-      else if (bloc.hidden) activerVue(sections.indexOf("production") >= 0 ? "production" : "deploiement", false);
+      else if (bloc.hidden) activerVue(sections[0], false);
     }
     var cat = el.closest ? el.closest("details") : null;
-    if (cat) cat.open = true;
+    while(cat){cat.open=true;cat=cat.parentElement.closest("details");}
     if (el.hidden) el.hidden = false;
     Array.prototype.forEach.call(document.querySelectorAll(".cible"), function (x) { x.classList.remove("cible"); });
     el.classList.add("cible");
