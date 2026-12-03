@@ -376,3 +376,15 @@ a.global-barre:hover, a.global-barre:focus-visible { background: var(--gris-clai
 
 /* Pilotage : cinq vues, détails à la demande. */
 [hidden]{display:none!important}.navigation-vues{flex-wrap:wrap}.livrable-note summary{cursor:pointer}.tete details>summary{cursor:pointer;margin:.8rem 0}.vue-resume{margin-block:1rem}.ligne-action small{overflow-wrap:anywhere}
+
+/* Ajustements de largeur : seules les cartes visibles occupent la grille. */
+.attentes,.groupes {grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));align-items:start;}
+.personne,.groupe,.jalon {min-width:0;overflow-wrap:anywhere;}
+.personne .lien-doc,.ligne-action .lien-doc {white-space:normal;max-width:100%;overflow-wrap:anywhere;}
+.personne-tete>div {min-width:0;flex:1;}
+.jalons {grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;}
+.jalons::before {display:none;}
+.jalon {background:var(--carte);border:1px solid var(--bordure);border-radius:var(--rayon);padding:1rem 1rem 1rem 2.6rem;}
+.jalon::before {left:.8rem;top:1.15rem;width:14px;height:14px;}
+.jalon::after {display:none;}
+@media(max-width:680px){.attentes,.groupes,.jalons{grid-template-columns:minmax(0,1fr);}}

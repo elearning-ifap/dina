@@ -327,17 +327,17 @@ window.DINA_PILOTAGE = {
 
     { code: "communication", titre: "Communication et marketing", perimetre: "communication", texte: "Faire connaître DINA et accompagner les agents. 16-11 : Marie-Noëlle Blanck propose de reprendre la communication avec Marie-Françoise Pierre, pour que Marc se consacre à LIANE.",
       livrables: [
-        { titre: "Stratégie de communication", lot: "L9", statut: "a_valider", qui: "marc", valide: "mfp", attente: "mfp", note: "Document de travail, version 0.1.", lien: "https://drive.google.com/file/d/1tzBDVqkObUqxBmc5h-dvG3qUkqEoeI53/view", lienTexte: "Stratégie v0.1" },
-        { titre: "Stratégie de déploiement et d'adoption (marketing)", lot: "L9", statut: "a_valider", qui: "marc", valide: "mfp", attente: "mfp", note: "Document de travail, version 0.2. À ajouter : des temps de lien hors parcours (webinaires, petits-déjeuners), demande forte de la province Sud.", lien: "https://drive.google.com/file/d/1nx1eXCvQSQ6qcx93KbCCzBHqbL9L6H4o/view", lienTexte: "Stratégie v0.2" },
+        { titre: "Stratégie de communication", lot: "L9", statut: "a_valider", qui: "mnb", valide: "mfp", attente: "mnb", note: "Document de travail, version 0.1.", lien: "https://drive.google.com/file/d/1tzBDVqkObUqxBmc5h-dvG3qUkqEoeI53/view", lienTexte: "Stratégie v0.1" },
+        { titre: "Stratégie de déploiement et d'adoption (marketing)", lot: "L9", statut: "a_valider", qui: "mnb", valide: "mfp", attente: "mnb", note: "Document de travail, version 0.2. À ajouter : des temps de lien hors parcours (webinaires, petits-déjeuners), demande forte de la province Sud.", lien: "https://drive.google.com/file/d/1nx1eXCvQSQ6qcx93KbCCzBHqbL9L6H4o/view", lienTexte: "Stratégie v0.2" },
         { titre: "Présentation aux employeurs", lot: "L9", statut: "livre", qui: "marc", valide: "mnb", note: "Version courte du 28-10." },
         { titre: "Livret de test et annexe « DINA en bref »", lot: "L9", statut: "livre", qui: "marc", valide: "mnb", note: "Séance du 28-10." },
         { titre: "Prototype en ligne", lot: "L9", statut: "livre", qui: "marc", note: "Lien unique et QR code." },
         { titre: "Fiche argumentaire employeurs", lot: "L9", statut: "a_faire", qui: "mnb", valide: "mfp", note: "Inclure le message sur le temps de formation : l'employeur l'organise ou laisse l'agent le prendre sur son temps de travail. DINA n'est pas obligatoire ; il peut le devenir si la DRHFPNC ou l'employeur le décide." },
-        { titre: "Visuels de lancement (affiches, bannières, écrans)", lot: "L9", statut: "a_valider", qui: "marc", valide: "mfp", attente: "mfp", note: "Version 0.1.", lien: "https://drive.google.com/drive/folders/1WbTczeUsrTDD7UW7OyYjo3fP00EovCfe", lienTexte: "Dossier des visuels" },
-        { titre: "Vidéo de présentation", lot: "L9", statut: "en_cours", qui: "marc", valide: "mfp", note: "Maquette 0.2." },
+        { titre: "Visuels de lancement (affiches, bannières, écrans)", lot: "L9", statut: "a_valider", qui: "mnb", valide: "mfp", attente: "mnb", note: "Version 0.1.", lien: "https://drive.google.com/drive/folders/1WbTczeUsrTDD7UW7OyYjo3fP00EovCfe", lienTexte: "Dossier des visuels" },
+        { titre: "Vidéo de présentation", lot: "L9", statut: "en_cours", qui: "mnb", valide: "mfp", note: "Maquette 0.2." },
         { titre: "Kit d'invitation des agents", lot: "L9", statut: "a_faire", qui: "mnb", valide: "mfp", echeance: "Janvier 2027" },
-        { titre: "Page DINA sur ifap.nc", lot: "L9", statut: "a_faire", qui: "mfp", note: "Après le pilote." },
-        { titre: "Un nom pour les agents qui ont suivi DINA", lot: "L9", statut: "a_faire", qui: "marc", valide: "mfp", note: "Idée du 16-11 : un nom qui crée un sentiment d'appartenance, sans ironie possible." }
+        { titre: "Page DINA sur ifap.nc", lot: "L9", statut: "a_faire", qui: "mnb", valide: "mfp", note: "Après le pilote." },
+        { titre: "Un nom pour les agents qui ont suivi DINA", lot: "L9", statut: "a_faire", qui: "mnb", valide: "mfp", note: "Idée du 16-11 : un nom qui crée un sentiment d'appartenance, sans ironie possible." }
       ] },
 
     { code: "accompagnement", titre: "Accompagnement des agents et des employeurs", perimetre: "deploiement", texte: "Assistance, accueil et suivi des agents.", livrables: [
@@ -422,13 +422,13 @@ window.DINA_PILOTAGE = {
 
   /* Actions qui ne sont pas des livrables mais qui bloquent l'avancée. Elles s'ajoutent à « En attente de ». « lie » obligatoire. */
   actions: [
-    { attente: "employeurs", titre: "Faire tester le prototype par 2 ou 3 agents aux profils variés", echeance: "Début nov. 2026", lie: "Prototype en ligne" },
+    { attente: "employeurs", titre: "Faire tester le prototype par 2 ou 3 agents aux profils variés", echeance: "Début nov. 2026", lie: "Prototype en ligne", statut: "termine" },
     { attente: "mnb", titre: "Mobiliser les experts spécialisés : validation du corpus, puis relecture ciblée des modules", liens: LIENS_EXPERTS, lie: "Validation experte du contenu juridique : experts en vacation et budget propre à DINA", note: "22-11 : les quatre dossiers sont prêts à envoyer (Drive, dina › 10 Validation experte) : juriste et RH, coutumier et interculturel, finances et commande publique, prévention et données ; chacun avec ses textes en PDF, un mode d'emploi et un courriel type. Reste à trouver les personnes et à envoyer avant le 8-12 si possible. Organisation en deux temps ; échéances de janvier à confirmer." },
     { attente: "marc", titre: "Estimer la durée de production de chaque module", lie: "parcours", note: "Aucune durée estimée à ce jour dans la matrice du parcours." },
     { attente: "marc", titre: "Expliquer à la direction pourquoi le budget des experts est urgent", lie: "Validation experte du contenu juridique : experts en vacation et budget propre à DINA", note: "16-11 : avant la clôture budgétaire ; corpus à valider au 15-01-2027." },
     { attente: ["marc", "mnb"], titre: "Lister les profils d'experts par module et les intervenants déjà sous contrat avec l'IFAP", liens: LIENS_EXPERTS, lie: "Validation experte du contenu juridique : experts en vacation et budget propre à DINA", note: "22-11 : profils et dossiers faits (4 dossiers) ; reste la liste des intervenants sous contrat. 16-11 : priorité aux intervenants déjà sous contrat (avenant) ; vérifier leur qualité ; penser aux membres du COPIL." },
     { attente: "mnb", doc: "https://elearning-ifap.github.io/dina/pilotage/validation/DINA_AMO_note_decision_v0.1.pdf", docTexte: "Ouvrir la note de décision (PDF, 1 page)", titre: "Vérifier avec les pôles concernés la gestion de DINA dans Amon et les conventions", lie: ["Produit et action DINA dans Amon", "Conventions de formation et impact budgétaire"] },
     { attente: "valerie", titre: "Arbitrer le recours à des experts en vacation et un budget propre à DINA", lie: "Validation experte du contenu juridique : experts en vacation et budget propre à DINA", note: "Demande préparée après l'échange avec la province Sud (06-11)." },
-    { attente: ["marc", "mnb"], doc: "https://elearning-ifap.github.io/dina/pilotage/validation/DINA_TST_note_decision_v0.1.pdf", docTexte: "Ouvrir la note de décision (PDF, 1 page)", titre: "Choisir les testeurs internes de l'IFAP et le moment du test", lie: "Test interne IFAP : testeurs et recueil des retours", note: "À coupler avec une communication interne." }
+    { attente: "mnb", doc: "https://elearning-ifap.github.io/dina/pilotage/validation/DINA_TST_note_decision_v0.1.pdf", docTexte: "Ouvrir la note de décision (PDF, 1 page)", titre: "Choisir les testeurs internes de l'IFAP et le moment du test", lie: "Test interne IFAP : testeurs et recueil des retours", note: "À coupler avec une communication interne." }
   ]
 };

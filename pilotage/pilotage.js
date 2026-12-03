@@ -383,7 +383,7 @@
     var parPersonne = {};
     Object.keys(D.personnes).forEach(function (k) { parPersonne[k] = []; });
     tous.forEach(function (l) {
-      if (l._perimetre === vue && l.attente && parPersonne[l.attente]) parPersonne[l.attente].push({ titre: (l.statut === "a_valider" ? "Valider : " : "") + l.titre, detail: l.note, lien: l.lien, lienTexte: l.lienTexte, lies: '<a class="lien-livrable" href="#' + l._id + '">Voir le livrable</a>' });
+      if (l._perimetre === vue && l.attente && parPersonne[l.attente]) parPersonne[l.attente].push({ titre: (l.statut === "a_valider" ? "Valider : " : "") + l.titre, detail: (l.valide && l.valide !== l.attente ? "Validation : " + nom(l.valide) + ". " : "") + (l.note || ""), lien: l.lien, lienTexte: l.lienTexte, lies: '<a class="lien-livrable" href="#' + l._id + '">Voir le livrable</a>' });
     });
     if (vue === "production") D.parcours.forEach(function (p) {
       (p.actions || []).forEach(function (a) {
@@ -394,12 +394,12 @@
       });
     });
     (D.actions || []).forEach(function (a) {
-      if (perimetres(a.lie).indexOf(vue) < 0) return;
+      if (a.statut === "termine" || perimetres(a.lie).indexOf(vue) < 0) return;
       var qui = [].concat(a.attente), avec = function (k) { return qui.filter(function (x) { return x !== k; }).map(nom); };
       qui.forEach(function (k) {
         if (!parPersonne[k]) return;
         var autres = avec(k);
-        parPersonne[k].push({ titre: a.titre, detail: [autres.length ? "Avec " + autres.join(", ") + "." : "", a.note, a.echeance ? "Échéance : " + a.echeance : ""].filter(Boolean).join(" "), lies: liens(a.lie, "Action « " + a.titre + " »") });
+        parPersonne[k].push({ titre: a.titre, lien: a.doc || a.lien, lienTexte: a.docTexte || a.lienTexte, detail: [autres.length ? "Avec " + autres.join(", ") + "." : "", a.note, a.echeance ? "Échéance : " + a.echeance : ""].filter(Boolean).join(" "), lies: liens(a.lie, "Action « " + a.titre + " »") });
       });
     });
     $("attentes").innerHTML = Object.keys(D.personnes).filter(function (k) {
@@ -412,7 +412,7 @@
         '<span class="compteur' + (items.length ? "" : " compteur--zero") + '" aria-label="' + items.length + ' en attente">' + items.length + "</span></div>" +
         (items.length ? "<ul>" + items.map(function (i) { return "<li>" + esc(i.titre) + (i.lien ? ' <a class="lien-doc" href="' + esc(i.lien) + '" target="_blank" rel="noopener">' + esc(i.lienTexte || "Ouvrir le document") + "</a>" : "") + (i.detail ? "<small>" + esc(i.detail) + "</small>" : "") + (i.lies ? '<span class="lies">' + i.lies + "</span>" : "") + "</li>"; }).join("") + "</ul>"
                       : '<p class="rien">Rien en attente pour l\'instant.</p>') + "</article>";
-    }).join("");
+    }).join("") || '<p class="rien">Aucune action en attente recensée.</p>';
   }
 
   /* Spécifications : références existantes, sans duplication des données. */
